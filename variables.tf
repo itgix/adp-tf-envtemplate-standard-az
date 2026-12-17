@@ -27,6 +27,12 @@ variable "region_short" {
   default     = "sc"
 }
 
+variable "tags" {
+  description = "Extra tags applied to every taggable resource, merged over the built-in environment, project and managed_by tags. Use it for tags that a tag policy requires (e.g. CostCenter, ResponsibleOwner). A key that differs from a built-in tag only in letter case (e.g. Environment) replaces the built-in tag instead of duplicating it."
+  type        = map(string)
+  default     = {}
+}
+
 #########################################################################
 ##                   Networking Variables                              ##
 #########################################################################
