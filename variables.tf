@@ -28,7 +28,7 @@ variable "region_short" {
 }
 
 variable "tags" {
-  description = "Extra tags applied to every taggable resource, merged over the built-in environment, project and managed_by tags. Use it for tags that a tag policy requires (e.g. CostCenter, ResponsibleOwner). A key that differs from a built-in tag only in letter case (e.g. Environment) replaces the built-in tag instead of duplicating it."
+  description = "Tags applied to every taggable resource. The template defines no tags of its own, so pass every tag you need, including the ones a tag policy requires (e.g. Environment, CostCenter, ResponsibleOwner, ServiceOwner, TechnicalOwner). With the default (empty map) resources get no tags."
   type        = map(string)
   default     = {}
 }

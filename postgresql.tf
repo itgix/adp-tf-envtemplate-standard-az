@@ -85,7 +85,7 @@ module "postgresql" {
   #---------------------------------------------------------------------------
   # Tags
   #---------------------------------------------------------------------------
-  tags = local.common_tags
+  tags = var.tags
 
   enable_telemetry = false
 
@@ -126,7 +126,7 @@ resource "azurerm_private_dns_zone" "postgresql" {
 
   name                = "${var.project_name}.postgres.database.azure.com"
   resource_group_name = var.provision_vnet ? local.resource_group_name : local.network_resource_group_name
-  tags                = local.common_tags
+  tags                = var.tags
 
   depends_on = [module.lz_vending]
 }

@@ -19,21 +19,4 @@ locals {
   # Private Endpoint names
   pe_postgresql_name = "pe-psql-${var.project_name}-${var.environment}-${var.region}"
   pe_cosmosdb_name   = "pe-cosmos-${var.project_name}-${var.environment}-${var.region}"
-
-  # Built-in tags. Keys are lowercase.
-  base_tags = {
-    environment = var.environment
-    project     = var.project_name
-    managed_by  = "terraform"
-  }
-
-  # Azure tag names are case-insensitive, so "Environment" and "environment" are the same
-  # tag and sending both can fail. A user tag therefore replaces a built-in tag whose
-  # name matches ignoring case; every other built-in tag is kept.
-  user_tag_names_lower = [for k in keys(var.tags) : lower(k)]
-
-  common_tags = merge(
-    { for k, v in local.base_tags : k => v if !contains(local.user_tag_names_lower, lower(k)) },
-    var.tags,
-  )
 }
