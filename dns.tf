@@ -7,7 +7,7 @@ resource "azurerm_private_dns_zone" "aks" {
 
   name                = "${var.project_name}.privatelink.${var.region}.azmk8s.io"
   resource_group_name = local.resource_group_name
-  tags                = local.common_tags
+  tags                = var.tags
 
   depends_on = [module.lz_vending]
 }
@@ -32,7 +32,7 @@ resource "azurerm_private_dns_zone" "workload" {
 
   name                = each.value
   resource_group_name = var.provision_vnet ? local.resource_group_name : local.network_resource_group_name
-  tags                = local.common_tags
+  tags                = var.tags
 
   depends_on = [module.lz_vending]
 }
@@ -55,7 +55,7 @@ resource "azurerm_dns_zone" "public" {
 
   name                = each.value
   resource_group_name = var.provision_vnet ? local.resource_group_name : local.network_resource_group_name
-  tags                = local.common_tags
+  tags                = var.tags
 
   depends_on = [module.lz_vending]
 }

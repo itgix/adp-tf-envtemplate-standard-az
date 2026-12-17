@@ -21,7 +21,7 @@ module "lz_vending" {
     aks = {
       name     = local.resource_group_name
       location = var.region
-      tags     = local.common_tags
+      tags     = var.tags
     }
   }
 
@@ -36,7 +36,7 @@ module "lz_vending" {
       resource_group_key = "aks"
       location           = var.region
       dns_servers        = var.vnet_dns_servers
-      tags               = local.common_tags
+      tags               = var.tags
 
       subnets = merge(
         {
@@ -84,7 +84,7 @@ module "lz_vending" {
         name               = "id-aks-controlplane-${var.environment}-${var.region}"
         resource_group_key = "aks"
         location           = var.region
-        tags               = local.common_tags
+        tags               = var.tags
         role_assignments = {
           network_contributor = {
             definition     = "Network Contributor"
@@ -107,7 +107,7 @@ module "lz_vending" {
         name               = "id-aks-kubelet-${var.environment}-${var.region}"
         resource_group_key = "aks"
         location           = var.region
-        tags               = local.common_tags
+        tags               = var.tags
         role_assignments   = {}
       }
     } : {},
@@ -116,7 +116,7 @@ module "lz_vending" {
         name               = "id-workload-dns-${var.environment}-${var.region}"
         resource_group_key = "aks"
         location           = var.region
-        tags               = local.common_tags
+        tags               = var.tags
         role_assignments = {
           dns_contributor = {
             definition     = "Private DNS Zone Contributor"
@@ -132,7 +132,7 @@ module "lz_vending" {
         name               = "id-workload-eso-${var.environment}-${var.region}"
         resource_group_key = "aks"
         location           = var.region
-        tags               = local.common_tags
+        tags               = var.tags
         role_assignments = var.enable_eso ? {
           kv_secrets_user = {
             definition     = "Key Vault Secrets User"
@@ -144,7 +144,7 @@ module "lz_vending" {
         name               = "id-workload-loki-${var.environment}-${var.region}"
         resource_group_key = "aks"
         location           = var.region
-        tags               = local.common_tags
+        tags               = var.tags
         role_assignments = var.enable_loki ? {
           storage_blob_contributor = {
             definition     = "Storage Blob Data Contributor"
@@ -164,7 +164,7 @@ module "lz_vending" {
   # ---------------------------------------------------------------------------
   # Tags
   # ---------------------------------------------------------------------------
-  subscription_tags = local.common_tags
+  subscription_tags = var.tags
 
   enable_telemetry = false
 }

@@ -27,6 +27,12 @@ variable "region_short" {
   default     = "sc"
 }
 
+variable "tags" {
+  description = "Tags applied to every taggable resource. The template defines no tags of its own, so pass every tag you need, including the ones a tag policy requires (e.g. Environment, CostCenter, ResponsibleOwner, ServiceOwner, TechnicalOwner). With the default (empty map) resources get no tags."
+  type        = map(string)
+  default     = {}
+}
+
 #########################################################################
 ##                   Networking Variables                              ##
 #########################################################################

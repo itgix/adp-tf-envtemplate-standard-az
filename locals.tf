@@ -19,10 +19,4 @@ locals {
   # Private Endpoint names
   pe_postgresql_name = "pe-psql-${var.project_name}-${var.environment}-${var.region}"
   pe_cosmosdb_name   = "pe-cosmos-${var.project_name}-${var.environment}-${var.region}"
-
-  common_tags = {
-    environment = var.environment
-    project     = var.project_name
-    managed_by  = "terraform"
-  }
 }
